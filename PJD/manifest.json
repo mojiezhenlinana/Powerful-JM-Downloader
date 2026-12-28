@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Powerful JM Downloader",
+  "short_name": "PJD",
+  "version": "2.0.10",
+  "description": "首页和收藏页悬停预览，勾选收藏后后台保存 ZIP，支持原尺寸智能压缩。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://18comic.vip/*"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "PJD · 打开下载管理器"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://18comic.vip/user/*/favorite/albums*",
+        "https://18comic.vip/",
+        "https://18comic.vip/albums*",
+        "https://18comic.vip/search*",
+        "https://18comic.vip/author/*",
+        "https://18comic.vip/category/*",
+        "https://18comic.vip/theme/*",
+        "https://18comic.vip/week*",
+        "https://18comic.vip/?*",
+        "https://18comic.vip/index.php*",
+        "https://18comic.vip/home",
+        "https://18comic.vip/home/*"
+      ],
+      "js": [
+        "common.js",
+        "guard.js",
+        "waits.js",
+        "preview.js",
+        "favorites.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://18comic.vip/photo/*"
+      ],
+      "js": [
+        "common.js",
+        "guard.js",
+        "encoder.js",
+        "download-book.js",
+        "reader.js",
+        "catalog-tab.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://18comic.vip/album/*"
+      ],
+      "js": [
+        "common.js",
+        "guard.js",
+        "download-book.js",
+        "catalog-tab.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApl2r8ZzSYBlHO8AgKfRAOGPySYgBORX0UU2ytIkBTJKKSLR3quO6+0LGWIER8aHt1LKm7lkooPqZBif4diPzoZgOVhkD6FxGmy8Eh1nM6MgQq2VO32bLF0EwimjZApuhD1wZ/FuviHDWAlnzGJtaZR2c/sdVlx8PjltZsIK56ruSwO//Dk+Ok8i1ujSTmfMOduPCIOPgf/1UG/5Iq45GHO+ds2+VUB4cf+mMxHYawTCnsAkF95kb6jPo7tCMn34li4c7YOEwImcPXkFgAXZqwqokkfIZ3YcJOQONLUys4IVaEKVdgJZ5YbdLdJqMGJ8PNFoGx3RfNqu12uF1k12c2wIDAQAB",
+  "optional_permissions": [
+    "nativeMessaging"
+  ]
+}

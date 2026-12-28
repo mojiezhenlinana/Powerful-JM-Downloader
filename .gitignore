@@ -1,0 +1,22 @@
+# Private runtime and local output
+**/data/
+**/Downloads/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*.exe
+*.pdb
+*.log
+*.page
+*.tmp
+*.zip
+*.crx
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

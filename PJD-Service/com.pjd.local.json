@@ -1,0 +1,9 @@
+{
+  "name": "com.pjd.local",
+  "description": "PJD local download queue",
+  "path": "PJDHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://bhhpklnkkhhhpcihidgmnknpiahobpaa/"
+  ]
+}

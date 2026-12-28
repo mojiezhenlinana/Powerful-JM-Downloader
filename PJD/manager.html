@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>PJD · 下载管理器</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header><div><img src="icon48.png" width="38" height="38"><b>Powerful JM Downloader</b><small>V 2.0.10</small><div class="switches"><button id="siteSwitch" aria-pressed="true">显示 PJD</button><button id="hoverSwitch" aria-pressed="true">悬停预览</button></div><a href="https://18comic.vip/"  target="_blank" rel="noreferrer">我的最爱 ↗</a></div></header>
+<main id="managerMain">
+<div id="keepTabs" role="status" aria-live="polite" hidden></div>
+<div class="title"><div><small>下载管理器</small><h1>我的下载</h1></div><p>每部一个 ZIP　·　多章节自动分目录</p></div>
+<div class="grid"><section>
+<nav><button id="picks" class="on">已选择</button><button id="nativeView">本地任务</button><button id="tasks">浏览器任务</button><button id="history">历史记录</button></nav>
+<div class="modeGuide">
+<div><strong>本地下载 <em>批量推荐</em></strong><p>需要本机服务，支持按页续传。清单交接后可退出 Chrome。</p></div>
+<div><strong>浏览器下载</strong><p>无需本机服务，适合少量作品。保持 Chrome 运行，中断后重下未完成的作品。</p></div>
+</div>
+<div id="nativePane" hidden>
+<div class="localHead">
+<div class="localLine"><h2>本地下载服务</h2><button id="localConnect">启动并连接</button></div>
+<p id="localState" role="status"></p><div class="eta" id="localEta" hidden></div>
+<div class="localLine"><span id="localPath"></span><button id="localFolder">更换目录</button></div>
+<label class="check"><input id="localSession" type="checkbox" checked aria-describedby="sessionHint">使用 Chrome 登录状态 · 单标签读取目录和章节</label>
+<p id="sessionHint">提交或继续时会打开一个可见的 JM 标签页。清单交接完成后可关闭 Chrome。</p>
+<div class="localLine" id="sessionProgress" hidden><span id="sessionStage" role="status"></span><button id="cancelPrepare" type="button">取消准备</button></div>
+<label class="check"><input id="localAutoExit" type="checkbox" disabled aria-describedby="localExitHint">全部下载成功后自动退出服务</label>
+<p id="localExitHint">仅退出本地服务，保留 Chrome。暂停或失败时保持运行。</p>
+<div class="localLine actions"><button class="accent" id="localSubmit">提交已选</button><button id="localPause">暂停</button><button id="localResume" class="accent">按页继续</button><button id="localClear">清理本批</button><button id="localExit">退出服务</button></div>
+<p id="localNote" role="alert"></p>
+<p id="localFailure" hidden></p>
+<button type="button" id="localBrowser" hidden>查看浏览器下载选项</button>
+</div><div id="localRows"></div>
+</div>
+<div id="bar"><span id="summary"></span><button id="pause" hidden>暂停</button><button id="retry" hidden>重试失败</button><button id="stop" hidden>停止</button><button id="clear">取消全部</button></div>
+<div id="localInvite" hidden><div><strong>本地批量下载</strong><p>先核对保存位置，再提交已选作品。</p></div><button id="nativeQuick">本地批量下载 →</button></div>
+<div id="openHelp" hidden>
+<div><strong>浏览器下载 · 单标签模式</strong><p>同一标签页依次打开目录和正文，每次下载一部。请勿关闭或刷新专用页。如显示“启用关页确认”，请点一下。全部成功后自动关闭专用页。遇到验证时保留页面。</p></div>
+<div class="batchActions"><button id="singleTab" type="button">单标签批量下载</button>
+<button id="openedOnly" type="button">仅下载已打开的作品</button></div>
+</div>
+<div class="eta" id="browserEta" hidden></div><div id="rows"></div>
+</section>
+<aside><h2>下载设置</h2><button type="button" id="homeSwitch" aria-pressed="true">首页预览</button>
+<button id="autoPause" type="button" role="switch" aria-checked="true" aria-label="自动保护暂停" aria-describedby="autoPauseHint" disabled>自动保护暂停 · 开</button><p id="autoPauseHint"></p>
+<div id="protection" hidden role="alert"><strong>已保护暂停</strong><p id="reason"></p><button id="resume">已确认网站正常，解除暂停</button></div>
+<details class="pjdWaits"><summary>等待时间 <span>毫秒</span></summary><p>悬停后开始预览。其余四项为同类请求之间的最短间隔，跨标签页生效。</p><label>悬停预览<input id="delay-hover" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><label>作品信息<input id="delay-album" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><label>收藏分页请求<input id="delay-scan" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><label>阅读页请求<input id="delay-reader" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><label>主动翻页<input id="delay-page" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><div class="waitActions"><button type="button" id="delayReset">恢复默认</button><button type="button" id="delayZero">全设为 0</button><button type="button" id="delaySave">保存</button></div><p role="status" id="delayNote"></p></details>
+<fieldset id="settings">
+<label for="dir">浏览器下载位置</label>
+<button id="dir" title="选择本地目录">＋ 选择文件夹</button>
+<label for="layout">文件夹分类</label>
+<select id="layout"><option value="flat">全部放在同一目录</option><option value="author">按作者创建文件夹</option><option value="book">每部作品独立文件夹</option></select>
+<label for="rule">文件命名　<button id="reset">恢复默认</button></label>
+<input id="rule" maxlength="160" autocomplete="off">
+<select id="preset" aria-label="命名预设"><option value="">自定义模板</option><option value="[{author}] {title} ({series})">作者＋标题＋原作（默认）</option><option value="[{author}] {title}">作者＋标题</option><option value="[{id}] [{author}] {title} ({series})">车牌＋作者＋标题＋原作</option><option value="{raw}">网站完整标题</option></select>
+<div id="tokens"></div><p class="ruleHint">点击字段插入，方括号或圆括号内的单个字段为空时会自动省略。无法识别的内容尽量保留。</p>
+<div id="preview"></div>
+<div class="pair"><div><label for="format">图片格式</label><select id="format"><option value="smart">智能省空间</option><option value="compact">WebP</option><option value="jpg">JPG</option><option value="png">PNG</option></select></div><div><label for="threads">同时下载</label><select id="threads"><option value="1">1 部</option><option value="2">2 部</option><option value="3">3 部</option><option value="4">4 部</option><option value="5">5 部</option><option value="6">6 部</option><option value="7">7 部</option><option value="8">8 部</option><option value="9">9 部</option><option value="10">10 部</option></select></div></div>
+<label class="check"><input type="checkbox" id="skip">跳过已下载作品</label>
+<label class="check"><input type="checkbox" id="gentle" checked>低频模式 · 每次只下载 1 部</label>
+<p>本地服务独立限速。请勿与浏览器任务同时下载。</p></fieldset>
+<button id="start" disabled class="accent">开始下载</button>
+<p id="tip" role="status"></p>
+<p id="browserHint">浏览器模式显示“已在后台运行”后可关闭管理器，保持 Chrome 运行。重新打开管理器可查看进度。</p><details class="pjdNotice"><summary>免责声明与使用须知 · 2.0.10</summary>
+<p>本版增加防误关确认。提交任务和准备清单时保护管理器，下载期间保护专用页。可切换标签页。自动翻页和任务结束后不再拦截。格式可选智能省空间、WebP、JPG 或 PNG。智能模式保持尺寸，可能重新编码。</p>
+<p>自动打开的专用页如显示“启用关页确认”，请点击一次。未与页面交互时 Chrome 可能直接关闭页面。确认框由浏览器控制，想继续下载时请选择留在页面。</p>
+<p>建议批量使用本地下载。准备清单时保留管理器和专用页，看到“后台下载中”后可关闭 Chrome。按页继续沿用原设置。清理本批会删除未完成断点。</p>
+<p>浏览器下载须保持 Chrome 运行。单标签整批成功后只关闭仍由 PJD 控制的专用页。遇到验证、失败或手动跳转会保留页面。</p>
+<p>剩余时间按当前速度估算，未知页数时可能变化。命名按站点信息推断，提交前请检查预览。需要原文时可选“网站完整标题”。</p>
+<p>本工具与网站无隶属关系。仅保存获授权内容，遵守网站规则。预览和下载会产生流量及阅读记录。登录由 Chrome 管理，不向本机服务复制 Cookie。请保护本机记录和目录权限。遇到 403、429 或验证时请停止，确认权限后再继续。</p></details>
+</aside></div></main>
+<script src="common.js"></script><script src="guard.js"></script><script src="waits.js"></script><script src="naming.js"></script><script src="estimate.js"></script><script src="tab-notice.js"></script><script src="manager.js"></script><script src="session.js"></script><script src="local.js"></script>
+</body></html>
+
