@@ -1,10 +1,44 @@
 # Powerful JM Downloader (PJD)
 
-**2.0.10 · 桌面 Chrome 扩展 · MIT**
+**桌面 Chrome 116+ · MIT**　[最新正式版](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest) · [快速安装](#快速安装) · [界面截图](#界面截图) · [支持范围](#支持范围) · [许可证](LICENSE)
 
-PJD 在 `18comic.vip` 的收藏页为作品添加勾选框。选好作品后，可以预览文件名、选择保存目录，并将每部作品保存为独立的 ZIP。普通下载只需安装扩展。需要按页续传或退出 Chrome 后继续下载时，可另装 Windows 本地服务。
+在 `18comic.vip` 的「我的最爱」勾选作品，预览文件名并选择保存目录。PJD 将每部作品保存为一个 ZIP，多章作品按章节分文件夹。
 
-[下载源码 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/archive/refs/heads/main.zip) · [快速安装](#快速安装) · [支持范围](#支持范围) · [本地服务说明](PJD-Service/README.txt) · [许可证](LICENSE)
+## 下载安装包
+
+| [v2.0.10](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/tag/v2.0.10) | 适用场景 |
+| --- | --- |
+| **[下载 Chrome 扩展 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10-Chrome.zip)** | 首次安装选这个。浏览器下载只需扩展，无需 Python。 |
+| **[下载 Windows 本地服务 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-Service-2.0.10-Windows.zip)** | 可选。配合扩展使用，支持按页续传和退出 Chrome 后继续下载。需 Python 3.12。 |
+
+[签名 CRX](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10.crx) · [SHA-256 校验文件](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/SHA256SUMS.txt) · [所有版本](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases)
+
+如果 Chrome 限制直接安装 CRX，请使用上面的扩展 ZIP。GitHub 自动生成的 `Source code` 源码包不含 Windows 服务的预编译组件和 `Setup.cmd`。
+
+## 快速安装
+
+### 1. 安装 Chrome 扩展
+
+1. 解压 [Chrome 扩展 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10-Chrome.zip) 到固定目录，保留解压后的文件夹。
+2. 在桌面 Chrome 打开 `chrome://extensions/`，开启「开发者模式」，点击「加载已解压的扩展程序」。
+3. 选中包含 `manifest.json` 的 **`PJD`** 文件夹。
+4. 重新打开收藏页，在「我的最爱」勾选已获授权的作品。打开 PJD 管理器，核对目录、文件名和图片格式，点击「浏览器下载」。
+
+### 2. 安装 Windows 本地服务（可选）
+
+1. 安装 Windows 版 Python 3.12，建议同时安装 Python 启动器。
+2. 解压 [Windows 本地服务 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-Service-2.0.10-Windows.zip) 到当前用户独享、可写的固定目录。进入 **`PJD-Service`** 文件夹，双击 **`Setup.cmd`**。首次安装需联网获取 Pillow 和 lxml，脚本会为当前用户注册本机通信组件。
+3. 在 PJD 管理器中打开「本地任务」，允许与本机应用通信，选择目录并提交。使用 Chrome 准备清单时请保留管理器和专用页，看到「后台下载中」后即可退出 Chrome。服务按需启动，可选择全部成功后自动退出。
+
+服务包内的 `PJDHost.exe` 由[公开源码](PJD-Service/PJDHost.cs)编译，未做 Windows 代码签名。升级前请完成或暂停任务，保留 `data` 和成品目录。若提示已有其他安装位置，请先按[本地服务说明](PJD-Service/README.txt)核对注册路径。
+
+## 界面截图
+
+以下截图使用离线示例数据，点击可查看原图。
+
+| 下载管理器 · 选择作品与预览文件名 | 本地任务 · 下载进度与剩余时间 |
+| :---: | :---: |
+| [![PJD 下载管理器，展示作品选择、文件名和图片格式](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee)](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee) | [![PJD 本地任务，展示已完成、下载中和等待中的作品](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f)](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f) |
 
 ## 选择下载方式
 
@@ -17,34 +51,9 @@ PJD 在 `18comic.vip` 的收藏页为作品添加勾选框。选好作品后，�
 | 保存位置 | 在浏览器中选择目录并授权写入 | 在“本地任务”里独立选择目录 |
 | 适用场景 | 少量下载，或不想安装服务 | 大批量任务、多章节作品、需要续传 |
 
+浏览器下载时，可选择「单标签批量下载」，用一个可见的专用页依次处理作品。
+
 默认启用低频模式，每次下载 1 部。多章节作品仍按 1 部计算。并发上限不代表推荐速度，建议保留低频模式和自动保护暂停。两种模式不能互相接续断点。
-
-## 快速安装
-
-### 只使用浏览器下载
-
-1. 下载并解压源码，或克隆本仓库。保留解压后的目录。
-2. 在桌面 Chrome 打开 `chrome://extensions/`，开启开发者模式，选择“加载已解压的扩展程序”。
-3. 选择包含 `manifest.json` 的 [PJD](PJD) 文件夹。无需编译扩展，也不需要 Python。
-4. 重新打开收藏页，在“我的最爱”勾选已获授权的作品。打开 PJD 管理器，检查保存位置、命名预览和格式。
-5. 点击“浏览器下载”。需要用一个可见的专用页依次处理作品时，选择“单标签批量下载”。
-
-### 可选的 Windows 本地服务
-
-建议在当前用户独享、可写的固定目录中安装。准备好 Windows 版 Python 3.12、Python 启动器和 .NET Framework 4.x 的 C# 编译器。在仓库根目录打开 **命令提示符（cmd.exe）**，依次执行以下命令。
-
-```bat
-cd PJD-Service
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-Build.cmd
-Install.cmd
-```
-
-- `Build.cmd` 从 [PJDHost.cs](PJD-Service/PJDHost.cs) 编译本机通信组件。仓库不包含预编译的 EXE。
-- `Install.cmd` 将 `com.pjd.local` 注册到当前用户的 Chrome 本机通信设置。若发现其他安装位置，脚本会停止。移动目录前请先退出服务并按[卸载说明](PJD-Service/README.txt)核对注册路径。
-- 在扩展中打开“本地任务”，允许与本机应用通信，选择目录并提交。服务按需启动，可选择全部成功后自动退出。
-- 已安装旧版的用户请先完成或暂停现有任务，保留 `data` 和成品目录。开源版从服务目录下的 `.venv` 启动 Python，更新本机组件时需按上面的步骤准备环境。
 
 ## 支持范围
 
@@ -85,7 +94,24 @@ Install.cmd
 
 ## 开发与离线验证
 
-[PJD](PJD) 是可直接加载的扩展，[PJD-Service](PJD-Service) 是可选服务，[tests](tests) 仅使用模拟页面和合成数据。以下命令从仓库根目录运行，JavaScript 测试使用 Node.js 24，Python 测试使用上面创建的环境。
+### 从源码安装
+
+[下载源码 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/archive/refs/heads/main.zip) 或克隆仓库。[PJD](PJD) 文件夹可直接加载为扩展。若要自行编译 [Windows 本地服务](PJD-Service)，请准备 Windows 版 Python 3.12、Python 启动器和 .NET Framework 4.x 的 C# 编译器。以下命令在仓库根目录的命令提示符（`cmd.exe`）中执行。
+
+```bat
+cd PJD-Service
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+Build.cmd
+Install.cmd
+```
+
+- `Build.cmd` 从 [PJDHost.cs](PJD-Service/PJDHost.cs) 编译本机通信组件。仓库不包含预编译的 EXE。
+- `Install.cmd` 将 `com.pjd.local` 注册到当前用户的 Chrome 本机通信设置。若发现其他安装位置，脚本会停止。移动目录前请先退出服务并按[卸载说明](PJD-Service/README.txt)核对注册路径。
+
+### 离线测试
+
+[tests](tests) 仅使用模拟页面和合成数据。以下命令从仓库根目录运行，JavaScript 测试使用 Node.js 24，Python 测试使用上面创建的环境。
 
 ```bat
 node tests\tab_test.cjs
