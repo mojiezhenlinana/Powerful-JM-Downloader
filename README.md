@@ -1,6 +1,6 @@
 # Powerful JM Downloader (PJD)
 
-**桌面 Chrome 116+ · MIT**　[最新正式版](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest) · [快速安装](#快速安装) · [界面截图](#界面截图) · [支持范围](#支持范围) · [许可证](LICENSE)
+**桌面 Chrome 116+ · MIT**　[最新正式版](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest) · [快速安装](#快速安装) · **[使用教程](#使用教程)** · [界面截图](#界面截图) · [支持范围](#支持范围) · [许可证](LICENSE)
 
 在 `18comic.vip` 的「我的最爱」勾选作品，预览文件名并选择保存目录。PJD 将每部作品保存为一个 ZIP，多章作品按章节分文件夹。
 
@@ -22,23 +22,49 @@
 1. 解压 [Chrome 扩展 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10-Chrome.zip) 到固定目录，保留解压后的文件夹。
 2. 在桌面 Chrome 打开 `chrome://extensions/`，开启「开发者模式」，点击「加载已解压的扩展程序」。
 3. 选中包含 `manifest.json` 的 **`PJD`** 文件夹。
-4. 重新打开收藏页，在「我的最爱」勾选已获授权的作品。打开 PJD 管理器，核对目录、文件名和图片格式，点击「浏览器下载」。
+4. 重新打开收藏页。只使用浏览器下载时，可直接跳到[使用教程](#使用教程)。
 
 ### 2. 安装 Windows 本地服务（可选）
 
 1. 安装 Windows 版 Python 3.12，建议同时安装 Python 启动器。
 2. 解压 [Windows 本地服务 ZIP](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-Service-2.0.10-Windows.zip) 到当前用户独享、可写的固定目录。进入 **`PJD-Service`** 文件夹，双击 **`Setup.cmd`**。首次安装需联网获取 Pillow 和 lxml，脚本会为当前用户注册本机通信组件。
-3. 在 PJD 管理器中打开「本地任务」，允许与本机应用通信，选择目录并提交。使用 Chrome 准备清单时请保留管理器和专用页，看到「后台下载中」后即可退出 Chrome。服务按需启动，可选择全部成功后自动退出。
+3. 安装完成后，在 PJD 管理器中打开「本地任务」。若尚未连接，点击「启动并连接」并允许与本机应用通信。服务按需启动，可选择全部成功后自动退出。
 
 服务包内的 `PJDHost.exe` 由[公开源码](PJD-Service/PJDHost.cs)编译，未做 Windows 代码签名。升级前请完成或暂停任务，保留 `data` 和成品目录。若提示已有其他安装位置，请先按[本地服务说明](PJD-Service/README.txt)核对注册路径。
 
+## 使用教程
+
+### 1. 在收藏页勾选作品
+
+打开「我的最爱」，在作品封面左上角打勾。请只选择有权保存的作品。将鼠标停在封面上即可预览，用滚轮翻页，移开鼠标或按 `Esc` 退出。
+
+点击右上角的 **PJD**，核对「已选」数量，再点 **选择目录并下载 →** 打开管理器。此时还可以调整选项。
+
+### 2. 选择一种下载方式
+
+**浏览器下载（[图 1](#界面截图)）**　首次使用建议先试 1 部。
+
+1. 在「已选择」中核对作品，点击右侧「＋ 选择文件夹」，允许写入。
+2. 确认文件名预览，保留「智能省空间」和「低频模式」，点击右下角的 **浏览器下载**。
+3. 切换到「浏览器任务」查看进度。下载期间保持 Chrome 运行。
+**本地下载（[图 2](#界面截图)）**　支持按页续传，需先[安装 Windows 本地服务](#快速安装)。
+
+1. 点击「本地任务」，首次连接时按提示允许通信。
+2. 用「更换目录」单独设置保存位置，再点 **提交已选**。
+3. 准备清单时保留管理器和专用页。等到显示 **「后台下载中，可关闭 Chrome」** 再退出浏览器。
+
+### 3. 找到下载结果
+
+显示「已完成」后，打开所选目录。每部作品对应一个 ZIP，单章图片直接放在压缩包内，多章按章节分文件夹。若本地任务中断，点 **按页继续** 核对并补齐缺页。「清理本批」会删除未完成的断点。
+
 ## 界面截图
 
-以下截图使用离线示例数据，点击可查看原图。
+点击图片可查看原图。图中作品和路径均为离线示例。
 
-| 下载管理器 · 选择作品与预览文件名 | 本地任务 · 下载进度与剩余时间 |
-| :---: | :---: |
-| [![PJD 下载管理器，展示作品选择、文件名和图片格式](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee)](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee) | [![PJD 本地任务，展示已完成、下载中和等待中的作品](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f)](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f) |
+| 图 1　下载管理器 | 图 2　本地任务 |
+| --- | --- |
+| [![已选择页左侧是作品清单，右侧是保存目录、命名预览和浏览器下载按钮](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee)](https://github.com/user-attachments/assets/ac2bf7fd-f619-49c4-ac69-bcf33386e5ee) | [![本地任务页上方是后台运行状态和总进度，下方是每部作品的页数和剩余时间](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f)](https://github.com/user-attachments/assets/c5f1821c-c412-4621-ac13-e7c27fbaa16f) |
+| **看右侧的「预览」**。图中选择了「按作者创建文件夹」，第一部作品会保存在 `白川/[白川] 云端邮局 (群岛纪事).zip`。 | **看左侧的「完成 2 / 6」**。6 部中已有 2 部完成，第 3 部已下载 16 / 40 页。上方的 2 分 27 秒是整批预计剩余时间，35 秒是第 3 部的预计剩余时间。 |
 
 ## 选择下载方式
 
