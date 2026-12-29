@@ -1,0 +1,89 @@
+name: Sync README downloads
+
+on:
+  release:
+    types: [published, released, edited, deleted, unpublished]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/readme-downloads.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-readme-downloads
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify latest stable assets and update only README.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess, time
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base = f"https://github.com/{repo}/releases"
+
+          def api(path, body=None):
+              cmd = ["gh", "api", f"repos/{repo}/{path}"]
+              if body:
+                  cmd += ["--method", "PUT", "--input", "-"]
+              return json.loads(subprocess.check_output(
+                  cmd, input=json.dumps(body).encode() if body else None))
+
+          def update(text, release):
+              tag = release["tag_name"]
+              if release["draft"] or release["prerelease"] or not re.fullmatch(r"v?\d+(?:\.\d+){1,3}", tag):
+                  raise ValueError("Expected a stable PJD version tag")
+              version = tag.lstrip("v")
+              names = [f"PJD-{version}-Chrome.zip", f"PJD-Service-{version}-Windows.zip",
+                       f"PJD-{version}.crx", "SHA256SUMS.txt"]
+              uploaded = {a["name"] for a in release["assets"] if a["state"] == "uploaded" and a["size"] > 0}
+              if missing := set(names) - uploaded:
+                  raise FileNotFoundError(", ".join(sorted(missing)))
+
+              start = text.index("## 下载安装包\n")
+              end = text.index("## 界面截图\n", start)
+              section = text[start:end]
+              number = r"\d+(?:\.\d+){1,3}"
+              root = re.escape(base)
+              def replace(pattern, value):
+                  nonlocal section
+                  section, count = re.subn(pattern, lambda _: value, section)
+                  if not count:
+                      raise ValueError("Missing README link: " + value)
+
+              replace(rf"\[v?{number}\]\({root}/tag/v?{number}\)", f"[{tag}]({base}/tag/{tag})")
+              for name in names:
+                  filename = re.escape(name).replace(re.escape(version), number)
+                  replace(rf"\({root}/download/v?{number}/{filename}\)", f"({base}/download/{tag}/{name})")
+              return text[:start] + section + text[end:]
+
+          for attempt in range(4):
+              release = api("releases/latest")
+              file = api("contents/README.md")
+              old = base64.b64decode(file["content"]).decode()
+              try:
+                  new = update(old, release)
+              except FileNotFoundError as exc:
+                  if attempt == 3:
+                      raise
+                  print("Waiting for uploads:", exc)
+                  time.sleep(15)
+                  continue
+              if old == new:
+                  print("README already matches", release["tag_name"])
+                  break
+              api("contents/README.md", {
+                  "message": "docs: sync PJD downloads to " + release["tag_name"],
+                  "sha": file["sha"],
+                  "content": base64.b64encode(new.encode()).decode()
+              })
+              print("Updated README for", release["tag_name"])
+              break
