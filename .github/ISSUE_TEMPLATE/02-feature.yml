@@ -1,0 +1,36 @@
+name: "功能建议 / Feature request"
+description: "希望 PJD 多做什么？ Suggest a new capability."
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "**这里的内容会公开。** 请先[搜索已有反馈](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue)，再用示例名称描述问题。请勿提交账号、Cookie、完整网址、个人路径、作品内容、浏览记录或原始日志。可用简体中文、繁體中文或 English 填写。 Issues are public. Remove private details before posting."
+  - type: textarea
+    id: need
+    attributes:
+      label: "使用场景 / Use case"
+      placeholder: "你在做什么？现在哪一步需要重复操作？"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "期望的行为 / Proposed behavior"
+      placeholder: "例如：希望在提交前看到预计产生的 ZIP 数量。"
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "目前的做法 / Workaround"
+      placeholder: "你现在如何处理？"
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "隐私检查 / Privacy"
+      options:
+        - label: "我已检查文字和附件，移除了敏感信息及作品内容。 / I removed private data and media."
+          required: true

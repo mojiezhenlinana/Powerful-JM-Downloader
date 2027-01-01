@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "安装与使用教程 / Installation and usage"
+    url: "https://github.com/mojiezhenlinana/Powerful-JM-Downloader#readme"
+    about: "先查看下载方式、图文安装步骤和支持范围。 See the illustrated guide."
+  - name: "搜索已有反馈 / Search existing issues"
+    url: "https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue"
+    about: "同一问题请在原帖补充信息，或为已有建议点赞。 Add details or vote on an existing issue."

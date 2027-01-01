@@ -1,0 +1,42 @@
+name: "界面反馈 / UI feedback"
+description: "按钮、排版、提示文案或无障碍体验。 Suggest a UI improvement."
+title: "[UI] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "**这里的内容会公开。** 请先[搜索已有反馈](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue)，再用示例名称描述问题。请勿提交账号、Cookie、完整网址、个人路径、作品内容、浏览记录或原始日志。可用简体中文、繁體中文或 English 填写。 Issues are public. Remove private details before posting."
+  - type: dropdown
+    id: screen
+    attributes:
+      label: "页面 / Screen"
+      options:
+        - "收藏面板 / Favorites"
+        - "悬停预览 / Preview"
+        - "下载管理器 / Manager"
+        - "本地任务 / Local tasks"
+        - "下载设置 / Settings"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: "哪里难以理解或操作？ / Problem"
+      placeholder: "写出按钮名称或提示文字。如与显示有关，请注明窗口大小、缩放比例。"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "建议如何改进？ / Suggestion"
+      placeholder: "例如：在提交按钮旁显示已选数量。"
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "隐私检查 / Privacy"
+      options:
+        - label: "我已检查文字和附件，移除了敏感信息及作品内容。 / I removed private data and media."
+          required: true

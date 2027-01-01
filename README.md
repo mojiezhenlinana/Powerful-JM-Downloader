@@ -1,8 +1,17 @@
 # Powerful JM Downloader (PJD)
 
-**桌面 Chrome 116+ · MIT**　[最新正式版](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest) · **[下载安装教程](#下载安装教程)** · **[使用教程](#使用教程)** · [界面截图](#界面截图) · [支持范围](#支持范围) · [许可证](LICENSE)
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md)
 
-在 `18comic.vip` 的「我的最爱」勾选作品，预览文件名并选择保存目录。PJD 将每部作品保存为一个 ZIP，多章作品按章节分文件夹。
+[![Latest release](https://img.shields.io/github/v/release/mojiezhenlinana/Powerful-JM-Downloader?label=Release&color=f0883e)](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest)
+[![Release asset downloads](https://img.shields.io/github/downloads/mojiezhenlinana/Powerful-JM-Downloader/total?label=Asset%20downloads&color=26735b)](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases)
+[![GitHub stars](https://img.shields.io/github/stars/mojiezhenlinana/Powerful-JM-Downloader?style=flat&color=b37800)](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/stargazers)
+[![MIT](https://img.shields.io/badge/License-MIT-486ba0)](LICENSE)
+[![Desktop Chrome 116+](https://img.shields.io/badge/Chrome-116%2B-3367d6)](#支持范围)
+[![Windows service](https://img.shields.io/badge/Windows-optional-5c6675)](#安装-windows-本地服务)
+
+PJD 是一款非官方的桌面 Chrome 扩展，用于管理 JMComic（`18comic.vip`）收藏。悬停翻页，勾选多部作品，按自定义文件名分别保存为 ZIP。可选的 Windows 服务支持按页续传和后台下载。
+
+**[下载安装](#下载安装包)** · [图文教程](#下载安装教程) · [使用方法](#使用教程) · [支持范围](#支持范围) · **[反馈问题或提建议](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new/choose)**
 
 ## 下载安装包
 
@@ -14,6 +23,27 @@
 [签名 CRX](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10.crx) · [SHA-256 校验文件](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/SHA256SUMS.txt) · [所有版本](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases)
 
 如果 Chrome 限制直接安装 CRX，请使用上面的扩展 ZIP。GitHub 自动生成的 `Source code` 源码包不含 Windows 服务的预编译组件和 `Setup.cmd`。
+
+## 功能演示
+
+![离线演示，依次展示悬停翻页、批量选择、预览命名和本地任务进度](docs/demo.gif)
+
+*使用虚构作品和模拟进度演示操作。实际耗时会因网络与作品大小而变化。也可以看[静态图文步骤](#使用教程)。*
+
+## 用户反馈
+
+哪一步让你停下来找按钮了？哪项操作每次都要重复？可以直接选一类告诉我们。欢迎用简体中文、繁體中文或英文填写。
+
+| 我想… | 从哪里开始 |
+| --- | --- |
+| [报告故障](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=01-bug.yml) | 写下版本、上次操作和出错阶段。遇到 403 或 429 请先停止，无需再次触发。 |
+| [建议新功能](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=02-feature.yml) | 描述一个使用场景，以及希望 PJD 替你完成的步骤。 |
+| [询问使用方法](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=03-help.yml) | 告诉我们你想做什么，卡在哪一步。 |
+| [反馈界面体验](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=04-ui.yml) | 指出页面、按钮或看不懂的提示，截图可选。 |
+
+[搜索已有反馈](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue) · [查看开放中的建议](https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) · [参与贡献](CONTRIBUTING.md)
+
+**Issue 会公开显示。** 同一问题可以在原帖补充信息或点 👍。请隐去账号、路径、完整网址、Cookie 和作品信息，避免上传作品、原始日志或本机服务数据。
 
 ## 下载安装教程
 
