@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101012">
+<meta name="theme-color" content="#ff9121">
 <meta name="description" content="Powerful JM Downloader（PJD）桌面 Chrome 扩展。预览并批量下载 JMComic 收藏，自定义命名和分章 ZIP 打包，支持可选的 Windows 本地续传。">
 <meta property="og:title" content="Powerful JM Downloader · PJD">
 <meta property="og:description" content="JMComic 收藏管理与批量下载 · Desktop Chrome extension">
-<meta property="og:image" content="https://mojiezhenlinana.github.io/Powerful-JM-Downloader/covers.webp">
+<meta property="og:image" content="https://mojiezhenlinana.github.io/Powerful-JM-Downloader/duo.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" href="covers.webp" as="image">
+<link rel="preload" href="duo.webp" as="image">
 <title>Powerful JM Downloader · PJD</title>
 <script src="languages.js" defer></script>
 <script src="site.js" defer></script>
@@ -20,6 +20,7 @@
  <div class="wrap bar">
   <a class="brand" href="#top"><img width="37" height="37" src="mark.svg" alt="">PJD</a>
   <nav id="nav">
+   <a href="#gallery" data-t="gallery">封面画廊</a>
    <a href="#features" data-t="features">功能特性</a>
    <a href="#guide" data-t="guide">安装指南</a>
    <a href="#releases" data-t="log">更新日志</a>
@@ -36,23 +37,34 @@
 </header>
 <main>
  <section class="hero">
-  <div class="wrap lead">
+  <div class="panel west" aria-hidden="true"><span data-t="left"></span></div><div class="panel east" aria-hidden="true"><span data-t="right"></span></div>
+  <div class="lead">
    <div class="intro">
     <a class="badge" href="#releases"><span></span><b id="version">v2.0.10</b><em data-t="stable">正式版</em><i data-icon="right"></i></a>
-    <h1>Powerful JM<br><strong>Downloader</strong></h1>
-    <p data-t="summary">为桌面 Chrome 设计的 JMComic 收藏下载工具。悬停预览、批量选择，按你的命名规则将每部作品打包为 ZIP。</p>
+    <h1><span>Powerful JM</span> <strong>Downloader</strong></h1>
+    <h2 data-t="tagline">先翻几页，再批量下载</h2>
+    <p data-t="summary">在 JMComic 收藏页悬停预览，勾选多部作品后，每部单独打包成 ZIP。</p>
     <div class="ctas">
      <a class="btn primary" data-pkg="chrome" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-2.0.10-Chrome.zip"><i data-icon="chrome"></i><span data-t="extension">下载 Chrome 扩展</span><i data-icon="download"></i></a>
      <a class="btn" data-pkg="windows" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/download/v2.0.10/PJD-Service-2.0.10-Windows.zip"><i data-icon="windows"></i><span data-t="service">Windows 本地服务</span><i data-icon="download"></i></a>
     </div>
     <div class="meta"><span>Chrome 116+</span><span data-t="optional">本地服务可选</span><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/blob/main/LICENSE" data-t="mit">MIT 开源</a></div>
-   </div>
-   <div class="art">
-    <div class="shelf" aria-hidden="true">
-     <div class="book first"></div><div class="book last"></div><div class="book middle"></div>
-    </div>
     <button class="demo" id="watch"><i data-icon="play"></i><b data-t="watch">观看演示</b><small>00:18</small></button>
    </div>
+  </div>
+ </section>
+ <section id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+   <div class="gallery-head">
+    <h2 id="gallery-title" data-t="gallery">封面画廊</h2>
+    <b data-t="original">原创示例</b>
+    <span data-t="hint">点击封面放大，左右切换</span>
+   </div>
+   <div class="rack"><button class="volume" style="--pos:0%" aria-label="赤月"><span class="jacket"></span><span class="caption"></span></button>
+    <button class="volume" style="--pos:25%" aria-label="夏空"><span class="jacket"></span><span class="caption"></span></button>
+    <button class="volume" style="--pos:50%" aria-label="NEON"><span class="jacket"></span><span class="caption"></span></button>
+    <button class="volume" style="--pos:75%" aria-label="猫喫茶"><span class="jacket"></span><span class="caption"></span></button>
+    <button class="volume" style="--pos:100%" aria-label="森の詩"><span class="jacket"></span><span class="caption"></span></button></div>
   </div>
  </section>
  <section class="wrap highlights" id="features" aria-label="Features">
@@ -97,5 +109,11 @@
  <a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/blob/main/LICENSE">MIT License</a><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader">GitHub ↗</a>
 </div></footer>
 <dialog id="viewer"><div class="modalBar"><b></b><button id="close" aria-label="关闭 / Close"><i data-icon="x"></i></button></div><img alt=""><p></p></dialog>
+<dialog id="reader" aria-labelledby="cover-name">
+ <div class="modalBar"><b id="cover-name" aria-live="polite"></b><button class="exit"><i data-icon="x"></i></button></div>
+ <div class="jacket" role="img"></div>
+ <div class="turn"><button id="prev"><i data-icon="right"></i></button><span></span><button id="next"><i data-icon="right"></i></button></div>
+ <p data-t="notice"></p>
+</dialog>
 </body>
 </html>

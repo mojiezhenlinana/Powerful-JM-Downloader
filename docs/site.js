@@ -107,7 +107,7 @@ function translate(){
   document.title='Powerful JM Downloader · '+t.heading;
   for(const e of all('[data-t]'))e.textContent=t[e.dataset.t];
   $('#manual').href=root+({'zh-CN':'#下载安装教程','en':'/blob/main/README.en.md','zh-TW':'/blob/main/README.zh-TW.md'}[lang]);
-  renderDownloads();guide();
+  renderDownloads();guide();coverLabels();
 }
 picker.onchange=()=>{
   lang=picker.value;
@@ -141,6 +141,58 @@ $('#zoom').onclick=()=>display($('#shot').alt,$('#shot').src,'');
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>$('#viewer img').removeAttribute('src');
+const reader=$('#reader'),books=all('.volume'),jacket=$('#reader .jacket');
+let position=0,start;
+function coverLabels(){
+  books.forEach((btn,i)=>{
+    btn.setAttribute('aria-label',t.titles[i]+' · '+t.genre[i]);
+    btn.querySelector('.caption').textContent=t.genre[i];
+  });
+  for(const [key,sel] of Object.entries({prev:'#prev',next:'#next',close:'.exit'}))
+    $(sel).setAttribute('aria-label',t[key]);
+  $('#close').setAttribute('aria-label',t.close);
+}
+function showCover(n){
+  position=(n+books.length)%books.length;
+  const name=t.titles[position]+' · '+t.genre[position];
+  $('#cover-name').textContent=name;
+  jacket.setAttribute('aria-label',name);
+  jacket.style.setProperty('--pos',books[position].style.getPropertyValue('--pos'));
+  $('.turn span').textContent=(position+1)+' / '+books.length;
+  if(!reader.open)reader.showModal();
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    jacket.animate([{transform:'perspective(800px) rotateY(-10deg)',opacity:.65},{transform:'none',opacity:1}],{duration:210});
+}
+books.forEach((b,i)=>b.onclick=()=>showCover(i));
+$('.exit').onclick=()=>reader.close();
+$('#prev').onclick=()=>showCover(position-1);
+$('#next').onclick=()=>showCover(position+1);
+reader.onclick=e=>{if(e.target===reader)reader.close()};
+reader.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();showCover(position+(e.key==='ArrowRight'?1:-1));
+  }
+};
+jacket.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  start=e.clientX;jacket.setPointerCapture(e.pointerId);
+};
+jacket.onpointerup=e=>{
+  if(!e.isPrimary||start==null)return;
+  const dx=e.clientX-start;start=null;
+  if(Math.abs(dx)>42)showCover(position-Math.sign(dx));
+};
+jacket.onpointercancel=()=>{start=null};
+const sections=all('nav a').map(a=>[a,$(a.getAttribute('href'))]);
+function markSection(){
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  const active=bottom?sections.at(-1):sections.findLast(([,section])=>section.getBoundingClientRect().top<=innerHeight*.33);
+  for(const entry of sections){
+    if(entry===active)entry[0].setAttribute('aria-current','location');
+    else entry[0].removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',markSection,{passive:true});markSection();
 translate();
 
 // Keep all links tied to one release. Release text never becomes HTML.

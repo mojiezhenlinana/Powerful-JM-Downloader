@@ -5,7 +5,7 @@ const languages = {
     "log": "更新日志",
     "feedback": "用户反馈",
     "stable": "正式版",
-    "summary": "为桌面 Chrome 设计的 JMComic 收藏下载工具。悬停预览、批量选择，按你的命名规则将每部作品打包为 ZIP。",
+    "summary": "在 JMComic 收藏页悬停预览，勾选多部作品后，每部单独打包成 ZIP。",
     "extension": "下载 Chrome 扩展",
     "service": "Windows 本地服务",
     "optional": "本地服务可选",
@@ -75,7 +75,31 @@ const languages = {
     "initial": "增加防误关确认。提交任务或准备清单时，请保留管理器和专用页。若专用页显示「启用关页确认」，请点击一次。Chrome 可能跳过未交互页面的确认框。",
     "zoom": "放大截图",
     "download": "前往发布页下载",
-    "heading": "JMComic 收藏管理与批量下载"
+    "heading": "JMComic 收藏管理与批量下载",
+    "gallery": "封面画廊",
+    "original": "原创示例",
+    "hint": "点击封面放大，左右切换",
+    "prev": "上一张封面",
+    "next": "下一张封面",
+    "close": "关闭",
+    "titles": [
+      "赤月",
+      "夏空",
+      "NEON",
+      "猫喫茶",
+      "森の詩"
+    ],
+    "tagline": "先翻几页，再批量下载",
+    "notice": "PJD 原创演示封面，仅供展示。",
+    "genre": [
+      "动作",
+      "青春",
+      "科幻",
+      "日常",
+      "奇幻"
+    ],
+    "left": "滚动滚轮翻页！",
+    "right": "每部一个 ZIP！"
   },
   "zh-TW": {
     "features": "功能特色",
@@ -83,7 +107,7 @@ const languages = {
     "log": "更新紀錄",
     "feedback": "意見回饋",
     "stable": "正式版",
-    "summary": "專為桌面版 Chrome 設計的 JMComic 收藏下載工具。滑鼠停留即可預覽，批次選取後依自訂檔名將每部作品打包為 ZIP。",
+    "summary": "在 JMComic 收藏頁懸停預覽，勾選多部作品後，每部獨立打包成 ZIP。",
     "extension": "下載 Chrome 擴充功能",
     "service": "Windows 本機服務",
     "optional": "本機服務選用",
@@ -153,7 +177,31 @@ const languages = {
     "initial": "新增防誤關確認。提交或準備清單時，請保留管理器和專用分頁。若出現「启用关页确认」請點一下。Chrome 可能略過未互動頁面的確認視窗。",
     "zoom": "放大截圖",
     "download": "前往發行頁下載",
-    "heading": "JMComic 收藏管理與批次下載"
+    "heading": "JMComic 收藏管理與批次下載",
+    "gallery": "封面畫廊",
+    "original": "原創範例",
+    "hint": "點選封面放大，左右切換",
+    "prev": "上一張封面",
+    "next": "下一張封面",
+    "close": "關閉",
+    "titles": [
+      "赤月",
+      "夏空",
+      "NEON",
+      "猫喫茶",
+      "森の詩"
+    ],
+    "tagline": "先翻幾頁，再批次下載",
+    "notice": "PJD 原創示範封面，僅供展示。",
+    "genre": [
+      "動作",
+      "青春",
+      "科幻",
+      "日常",
+      "奇幻"
+    ],
+    "left": "滾動滾輪翻頁！",
+    "right": "每部一個 ZIP！"
   },
   "en": {
     "features": "Features",
@@ -161,7 +209,7 @@ const languages = {
     "log": "Changelog",
     "feedback": "Feedback",
     "stable": "Stable",
-    "summary": "Manage your JMComic favorites in desktop Chrome. Preview pages, select multiple works and save each as a ZIP with the filename you choose.",
+    "summary": "Preview pages in your JMComic favorites, then save your picks in one batch. Each title gets its own ZIP.",
     "extension": "Get Chrome extension",
     "service": "Windows service",
     "optional": "Optional service",
@@ -231,6 +279,30 @@ const languages = {
     "initial": "Added close warnings while submitting jobs or preparing a manifest. Keep the manager and dedicated tab open. Click “启用关页确认” if shown. Chrome may skip prompts for tabs with no user interaction.",
     "zoom": "Enlarge screenshot",
     "download": "Download from Releases",
-    "heading": "JMComic favorites and batch downloads"
+    "heading": "JMComic favorites and batch downloads",
+    "gallery": "Cover gallery",
+    "original": "Original artwork",
+    "hint": "Select a cover, then swipe or use the arrows",
+    "prev": "Previous cover",
+    "next": "Next cover",
+    "close": "Close",
+    "titles": [
+      "Red Moon",
+      "Summer Sky",
+      "NEON",
+      "Cat Café",
+      "Forest Song"
+    ],
+    "tagline": "Flip through. Pick your favorites.",
+    "notice": "Original sample cover for PJD. Artwork only.",
+    "genre": [
+      "Action",
+      "Romance",
+      "Sci-fi",
+      "Slice of life",
+      "Fantasy"
+    ],
+    "left": "Hover to peek!",
+    "right": "One ZIP per title!"
   }
 };
