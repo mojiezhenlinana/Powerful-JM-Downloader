@@ -145,7 +145,11 @@ const reader=$('#reader'),books=all('.volume'),jacket=$('#reader .jacket');
 let position=0,start;
 function coverLabels(){
   books.forEach((btn,i)=>{
-    btn.setAttribute('aria-label',t.titles[i]+' · '+t.genre[i]);
+    btn.setAttribute('aria-label',[t.titles[i],t.volumes[i],t.genre[i]].join(' · '));
+    btn.querySelector('strong').textContent=t.titles[i];
+    btn.querySelector('.vol-no').textContent=t.volumes[i];
+    const source=btn.parentElement.querySelector('.catalog');
+    source.title=t.catalog+' · '+t.titles[i];
     btn.querySelector('.caption').textContent=t.genre[i];
   });
   for(const [key,sel] of Object.entries({prev:'#prev',next:'#next',close:'.exit'}))
@@ -154,10 +158,15 @@ function coverLabels(){
 }
 function showCover(n){
   position=(n+books.length)%books.length;
-  const name=t.titles[position]+' · '+t.genre[position];
+  const book=books[position],entry=book.parentElement;
+  const name=t.titles[position]+' · '+t.volumes[position];
   $('#cover-name').textContent=name;
-  jacket.setAttribute('aria-label',name);
-  jacket.style.setProperty('--pos',books[position].style.getPropertyValue('--pos'));
+  jacket.alt=name;
+  jacket.src=book.querySelector('img').src;
+  $('#authors').textContent=entry.querySelector('small').textContent;
+  const source=entry.querySelector('.catalog');
+  $('#book-source').href=source.href;
+  $('#book-source').textContent=t.catalog+' · '+source.textContent;
   $('.turn span').textContent=(position+1)+' / '+books.length;
   if(!reader.open)reader.showModal();
   else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)

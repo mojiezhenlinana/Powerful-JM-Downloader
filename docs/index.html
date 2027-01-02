@@ -20,7 +20,7 @@
  <div class="wrap bar">
   <a class="brand" href="#top"><img width="37" height="37" src="mark.svg" alt="">PJD</a>
   <nav id="nav">
-   <a href="#gallery" data-t="gallery">封面画廊</a>
+   <a href="#gallery" data-t="gallery">作品选展</a>
    <a href="#features" data-t="features">功能特性</a>
    <a href="#guide" data-t="guide">安装指南</a>
    <a href="#releases" data-t="log">更新日志</a>
@@ -56,15 +56,40 @@
  <section id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
    <div class="gallery-head">
-    <h2 id="gallery-title" data-t="gallery">封面画廊</h2>
-    <b data-t="original">原创示例</b>
-    <span data-t="hint">点击封面放大，左右切换</span>
+    <h2 id="gallery-title" data-t="gallery">作品选展</h2>
+    <b data-t="edition">日版书影</b>
+    <span data-t="hint">点击封面查看书目，左右切换</span>
    </div>
-   <div class="rack"><button class="volume" style="--pos:0%" aria-label="赤月"><span class="jacket"></span><span class="caption"></span></button>
-    <button class="volume" style="--pos:25%" aria-label="夏空"><span class="jacket"></span><span class="caption"></span></button>
-    <button class="volume" style="--pos:50%" aria-label="NEON"><span class="jacket"></span><span class="caption"></span></button>
-    <button class="volume" style="--pos:75%" aria-label="猫喫茶"><span class="jacket"></span><span class="caption"></span></button>
-    <button class="volume" style="--pos:100%" aria-label="森の詩"><span class="jacket"></span><span class="caption"></span></button></div>
+   <div class="rack">
+    <div class="book-entry">
+     <button class="volume" aria-label="勇者再次启程">
+      <span class="book-face"><img class="jacket" src="gallery/9784098535774.webp" alt="" width="320" height="502"></span>
+      <span class="book-label"><span class="caption">冒险</span><span class="vol-no">第 1 卷</span></span>
+      <strong>勇者再次启程</strong>
+     </button>
+     <small lang="ja">牧 彰久 · 箭坪 幹</small>
+     <a class="catalog" href="https://www.hanmoto.com/bd/isbn/9784098535774" target="_blank" rel="noopener noreferrer"><span lang="ja">小学館</span></a>
+    </div>
+    <div class="book-entry">
+     <button class="volume" aria-label="我心里危险的东西 · 外传">
+      <span class="book-face"><img class="jacket" src="gallery/9784253008891.webp" alt="" width="320" height="494"></span>
+      <span class="book-label"><span class="caption">恋爱喜剧</span><span class="vol-no">第 1 卷</span></span>
+      <strong>我心里危险的东西 · 外传</strong>
+     </button>
+     <small lang="ja">桜井のりお · 七坂ハイカ</small>
+     <a class="catalog" href="https://www.hanmoto.com/bd/isbn/9784253008891" target="_blank" rel="noopener noreferrer"><span lang="ja">秋田書店</span></a>
+    </div>
+    <div class="book-entry">
+     <button class="volume" aria-label="DRAWING">
+      <span class="book-face"><img class="jacket" src="gallery/9784799221914.webp" alt="" width="320" height="455"></span>
+      <span class="book-label"><span class="caption">异世界</span><span class="vol-no">第 19 卷</span></span>
+      <strong>DRAWING</strong>
+     </button>
+     <small lang="ja">林 達永 · 金 光鉉</small>
+     <a class="catalog" href="https://www.hanmoto.com/bd/isbn/9784799221914" target="_blank" rel="noopener noreferrer"><span lang="ja">キルタイムコミュニケーション</span></a>
+    </div>
+   </div>
+   <p class="cover-rights" data-t="notice">封面版权归各权利人所有，不适用本项目的 MIT 许可。</p>
   </div>
  </section>
  <section class="wrap highlights" id="features" aria-label="Features">
@@ -83,10 +108,10 @@
    <div id="steps"></div>
    <button id="zoom"><img id="shot" src="guide/chrome.png" alt="Chrome" loading="lazy"><span><i data-icon="zoom"></i></span></button>
   </div>
-  <div class="guideLinks"><a id="guideDownload" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest"></a><button id="copy"><i data-icon="copy"></i><span></span></button><a id="manual" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader#readme"><span data-t="manual">完整图文教程</span> ↗</a></div>
+  <div class="guideLinks"><a id="guideDownload" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest"></a><button id="copy"><i data-icon="copy"></i><span></span></button><a id="manual" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader#readme"><span data-t="manual">完整图文教程</span></a></div>
  </section>
  <section class="wrap block" id="releases">
-  <div class="line"><h2 data-t="log">更新日志</h2><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases" class="quiet"><span data-t="all">所有版本</span> ↗</a></div>
+  <div class="line"><h2 data-t="log">更新日志</h2><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases" class="quiet"><span data-t="all">所有版本</span></a></div>
   <div id="changes"></div>
   <div class="extras">
    <a data-pkg="crx" href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/releases/latest">CRX <i data-icon="download"></i></a>
@@ -95,7 +120,7 @@
   </div>
  </section>
  <section class="wrap block" id="feedback">
-  <div class="line"><h2 data-t="feedback">用户反馈</h2><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue" class="quiet"><span data-t="search">搜索已有反馈</span> ↗</a></div>
+  <div class="line"><h2 data-t="feedback">用户反馈</h2><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues?q=is%3Aissue" class="quiet"><span data-t="search">搜索已有反馈</span></a></div>
   <div class="issueLinks"><a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=01-bug.yml"><i data-icon="bug"></i><b data-t="bug"></b><i data-icon="arrow"></i></a>
    <a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=02-feature.yml"><i data-icon="bulb"></i><b data-t="feature"></b><i data-icon="arrow"></i></a>
    <a href="https://github.com/mojiezhenlinana/Powerful-JM-Downloader/issues/new?template=03-help.yml"><i data-icon="help"></i><b data-t="help"></b><i data-icon="arrow"></i></a>
@@ -111,9 +136,10 @@
 <dialog id="viewer"><div class="modalBar"><b></b><button id="close" aria-label="关闭 / Close"><i data-icon="x"></i></button></div><img alt=""><p></p></dialog>
 <dialog id="reader" aria-labelledby="cover-name">
  <div class="modalBar"><b id="cover-name" aria-live="polite"></b><button class="exit"><i data-icon="x"></i></button></div>
- <div class="jacket" role="img"></div>
+ <img class="jacket" draggable="false" alt="">
  <div class="turn"><button id="prev"><i data-icon="right"></i></button><span></span><button id="next"><i data-icon="right"></i></button></div>
- <p data-t="notice"></p>
+ <p id="authors" lang="ja"></p>
+ <a class="catalog" id="book-source" target="_blank" rel="noopener noreferrer"></a>
 </dialog>
 </body>
 </html>

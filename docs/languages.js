@@ -76,30 +76,32 @@ const languages = {
     "zoom": "放大截图",
     "download": "前往发布页下载",
     "heading": "JMComic 收藏管理与批量下载",
-    "gallery": "封面画廊",
-    "original": "原创示例",
-    "hint": "点击封面放大，左右切换",
+    "gallery": "作品选展",
+    "hint": "点击封面查看书目，左右切换",
     "prev": "上一张封面",
     "next": "下一张封面",
     "close": "关闭",
     "titles": [
-      "赤月",
-      "夏空",
-      "NEON",
-      "猫喫茶",
-      "森の詩"
+      "勇者再次启程",
+      "我心里危险的东西 · 外传",
+      "DRAWING"
     ],
     "tagline": "先翻几页，再批量下载",
-    "notice": "PJD 原创演示封面，仅供展示。",
+    "notice": "封面版权归各权利人所有，不适用本项目的 MIT 许可。",
     "genre": [
-      "动作",
-      "青春",
-      "科幻",
-      "日常",
-      "奇幻"
+      "冒险",
+      "恋爱喜剧",
+      "异世界"
     ],
     "left": "滚动滚轮翻页！",
-    "right": "每部一个 ZIP！"
+    "right": "每部一个 ZIP！",
+    "edition": "日版书影",
+    "volumes": [
+      "第 1 卷",
+      "第 1 卷",
+      "第 19 卷"
+    ],
+    "catalog": "书影来源"
   },
   "zh-TW": {
     "features": "功能特色",
@@ -178,30 +180,32 @@ const languages = {
     "zoom": "放大截圖",
     "download": "前往發行頁下載",
     "heading": "JMComic 收藏管理與批次下載",
-    "gallery": "封面畫廊",
-    "original": "原創範例",
-    "hint": "點選封面放大，左右切換",
+    "gallery": "作品選展",
+    "hint": "點選封面查看書目，左右切換",
     "prev": "上一張封面",
     "next": "下一張封面",
     "close": "關閉",
     "titles": [
-      "赤月",
-      "夏空",
-      "NEON",
-      "猫喫茶",
-      "森の詩"
+      "勇者再次啟程",
+      "我內心的糟糕念頭 · 外傳",
+      "DRAWING"
     ],
     "tagline": "先翻幾頁，再批次下載",
-    "notice": "PJD 原創示範封面，僅供展示。",
+    "notice": "封面版權歸各權利人所有，不適用本專案的 MIT 授權。",
     "genre": [
-      "動作",
-      "青春",
-      "科幻",
-      "日常",
-      "奇幻"
+      "冒險",
+      "戀愛喜劇",
+      "異世界"
     ],
     "left": "滾動滾輪翻頁！",
-    "right": "每部一個 ZIP！"
+    "right": "每部一個 ZIP！",
+    "edition": "日版書影",
+    "volumes": [
+      "第 1 卷",
+      "第 1 卷",
+      "第 19 卷"
+    ],
+    "catalog": "書影來源"
   },
   "en": {
     "features": "Features",
@@ -280,29 +284,31 @@ const languages = {
     "zoom": "Enlarge screenshot",
     "download": "Download from Releases",
     "heading": "JMComic favorites and batch downloads",
-    "gallery": "Cover gallery",
-    "original": "Original artwork",
-    "hint": "Select a cover, then swipe or use the arrows",
+    "gallery": "Manga showcase",
+    "hint": "Select a book for details. Swipe or use the arrows.",
     "prev": "Previous cover",
     "next": "Next cover",
     "close": "Close",
     "titles": [
-      "Red Moon",
-      "Summer Sky",
-      "NEON",
-      "Cat Café",
-      "Forest Song"
+      "Albus Changes the World",
+      "The Dangers in My Heart · Spin-off",
+      "DRAWING"
     ],
     "tagline": "Flip through. Pick your favorites.",
-    "notice": "Original sample cover for PJD. Artwork only.",
+    "notice": "Cover art belongs to its respective owners and is excluded from the project’s MIT license.",
     "genre": [
-      "Action",
-      "Romance",
-      "Sci-fi",
-      "Slice of life",
-      "Fantasy"
+      "Adventure",
+      "Romantic comedy",
+      "Isekai"
     ],
     "left": "Hover to peek!",
-    "right": "One ZIP per title!"
+    "right": "One ZIP per title!",
+    "edition": "Japanese editions",
+    "volumes": [
+      "Vol. 1",
+      "Vol. 1",
+      "Vol. 19"
+    ],
+    "catalog": "Cover source"
   }
 };

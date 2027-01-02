@@ -57,16 +57,27 @@ h1:before{left:-.55em;top:25%}h1:after{right:-.65em;bottom:8%;animation-delay:-1
 .gallery-head h2:before,.line h2:before{content:"";width:18px;height:.92em;background:linear-gradient(90deg,#ff891d 53%,transparent 53% 73%,#ff891d 73%);transform:skew(-19deg);margin-left:4px}
 .gallery-head b{color:#1c1b1a;font-size:13px;padding:2px 10px;background:#ff9a34;transform:rotate(-4deg)}
 .gallery-head span{margin-left:auto;color:#cecbd1;font-size:14px}
-.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2.1vw,33px)}
-.volume{position:relative;transition:transform .25s;text-align:left;cursor:zoom-in;isolation:isolate}
-.jacket{display:block;aspect-ratio:3/5;background:url(shelf.webp) var(--pos) center/500% 100%;border-radius:3px 7px 7px 3px}
-.volume .jacket{box-shadow:inset 0 0 0 1px #fff3,2px 2px #e3dbcc,3px 4px #6b655c,0 12px 22px #0006}
-.volume .jacket:before{content:"";display:block;height:100%;background:linear-gradient(90deg,#0005,#ffffff26 2%,#0003 3.2%,#fff1 4%,transparent 6%)}
-.caption{position:absolute;top:12px;left:-5px;font-weight:700;letter-spacing:.04em;font-size:13px;transform:skew(-7deg);background:var(--ink);color:white;padding:2px 10px;border-left:4px solid #ff9026}
-.volume:is(:hover,:focus-visible){transform:translateY(-9px) rotate(-2deg);z-index:1}
-.volume:nth-child(even):is(:hover,:focus-visible){transform:translateY(-9px) rotate(2deg)}
-.volume:is(:hover,:focus-visible) .caption{color:var(--ink);background:#ff9824}
-#reader .jacket{width:min(410px,76vw,calc((100dvh - 195px)*.6));touch-action:pan-y pinch-zoom}
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,68px);margin:auto;max-width:985px}
+.book-entry{min-width:0;text-align:center}
+.volume{display:block;width:100%;cursor:zoom-in}
+.book-face{display:flex;align-items:flex-end;justify-content:center;height:min(33vw,364px);margin:10px auto 22px}
+.jacket{display:block;width:auto;max-width:100%;object-fit:contain}
+.book-face img{height:100%;object-position:bottom;filter:drop-shadow(2px 3px #e3dbcc) drop-shadow(0 9px 10px #0007);transition:transform .25s}
+.book-label{display:flex;justify-content:center;align-items:center;gap:12px}
+.vol-no{font:600 14px/1.4 "Segoe UI",sans-serif;color:#ddd}
+.caption{font-weight:700;font-size:13px;transform:skew(-7deg);background:var(--orange);color:#151515;padding:2px 10px}
+.volume strong{display:block;font-size:clamp(16px,1.35vw,21px);line-height:1.35;margin:10px 0 6px;text-wrap:balance}
+.book-entry small,.catalog{display:block;color:#d1cfd4;font-size:14px;line-height:1.7}
+.catalog{color:#ffc77b;width:fit-content;margin:auto;overflow-wrap:anywhere}
+.catalog:hover{text-decoration:underline}
+.cover-rights{text-align:center;color:#bdb9c2;font-size:13px;margin:27px 0 -10px}
+.volume:is(:hover,:focus-visible) img{transform:translateY(-7px) rotate(-2deg)}
+.volume:is(:hover,:focus-visible) strong{color:var(--orange)}
+#reader .jacket{width:auto;max-width:min(76vw,320px);max-height:min(65vh,calc(100dvh - 230px));height:auto;touch-action:pan-y pinch-zoom;user-select:none}
+#reader{text-align:center;width:min(94vw,385px)}
+#reader .modalBar{text-align:left;line-height:1.25}
+#reader .turn{max-width:320px;margin-inline:auto}
+#reader p{margin:10px auto 2px}
 #reader .modalBar,#reader .turn{display:flex;align-items:center;justify-content:space-between}
 .turn{margin-top:12px;font:bold 16px Consolas,monospace}
 #reader button{font-size:21px;padding:8px;border-radius:50%;background:#333}
@@ -175,8 +186,12 @@ footer{border-top:1px solid var(--line)}
   .demo{margin-top:14px}
   #gallery{padding:22px 0 26px}.gallery-head{margin-bottom:14px;gap:10px}.gallery-head h2{font-size:23px}
   .gallery-head span{display:none}
-  .rack{grid-auto-flow:column;grid-auto-columns:clamp(122px,25vw,176px);grid-template-columns:none;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--orange) transparent;margin:0 -4vw;padding:12px 5vw 16px;gap:20px}
-  .volume{scroll-snap-align:center}
+  .rack{grid-auto-flow:column;grid-auto-columns:clamp(195px,29vw,230px);grid-template-columns:none;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--orange) transparent;margin:0 -4vw;padding:12px 5vw 16px;gap:20px}
+  .book-entry{scroll-snap-align:center}
+  .book-face{height:clamp(267px,38vw,298px)}
+  .volume strong{font-size:16px}
+  .cover-rights{margin:6px auto 0}
+  .catalog,.book-entry small{font-size:13px}
   .caption{font-size:12px;padding:2px 7px}.highlights{padding:32px 0}
   .highlights>div:before{font-size:32px}.block{padding:36px 0}.bar{height:60px}
   .github{padding:7px}.github i{font-size:18px}
@@ -204,6 +219,13 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:380px){
  .gallery-head{gap:8px}.gallery-head h2{font-size:20px;gap:7px}
  .gallery-head b{font-size:11px;padding:2px 6px}
+ :lang(en) .gallery-head{flex-wrap:wrap}
  :lang(en) .intro h2{font-size:16px;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.panel:hover:before{background-size:max(201%,151cqh) auto}}
+
+.book-entry small{padding-top:5px}
+.book-entry .catalog{font-size:13px;padding:0 3px}
+.book-entry .catalog:after{content:" ↗";white-space:nowrap}
+@media(max-width:800px){.book-entry .catalog{font-size:12px}}
+@media(max-height:480px){#reader .jacket{max-height:50dvh}}
