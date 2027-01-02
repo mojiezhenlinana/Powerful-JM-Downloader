@@ -1,6 +1,6 @@
 # Powerful JM Downloader (PJD)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English**
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · **[Website](https://mojiezhenlinana.github.io/Powerful-JM-Downloader/?lang=en)**
 
 An unofficial desktop Chrome extension for managing JMComic favorites on `18comic.vip`. Hover to preview pages, select multiple works and save each as a ZIP. Multi-chapter works get one folder per chapter.
 

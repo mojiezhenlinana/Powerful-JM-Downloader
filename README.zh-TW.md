@@ -1,6 +1,6 @@
 # Powerful JM Downloader (PJD)
 
-[简体中文](README.md) · **繁體中文** · [English](README.en.md)
+[简体中文](README.md) · **繁體中文** · [English](README.en.md) · **[專案網站](https://mojiezhenlinana.github.io/Powerful-JM-Downloader/?lang=zh-TW)**
 
 PJD 是桌面版 Chrome 的非官方擴充功能，支援管理 JMComic（`18comic.vip`）的收藏。將滑鼠移到封面即可翻頁預覽，勾選多部作品後，每部會分別儲存為一個 ZIP，多章作品會依章節建立資料夾。
 
